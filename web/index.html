@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Viz Bridge</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Data Viz Bridge</div>
+    <div class="hint">Каналы как окна · Отправляй/смотри прямо из C++</div>
+    <button id="panel-toggle" class="ghost">Панель</button>
+  </header>
+
+  <main class="layout">
+    <section class="panel-right full-card">
+      <div class="card full-card">
+        <div class="card-head">
+          <div>
+            <div class="section-title">График канала</div>
+            <div class="muted" id="chart-updated">нет данных</div>
+          </div>
+          <div class="bubble" id="poll-status">пауза</div>
+        </div>
+        <div id="chart" class="chart"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="panel-overlay">
+    <div id="panel" class="slide-panel">
+      <div class="card">
+        <div class="section-title">Канал / окно</div>
+        <div class="channel-row">
+          <input type="text" id="channel" value="main" />
+          <button id="refresh" class="ghost">Загрузить</button>
+        </div>
+        <div class="inline poll-row">
+          <label class="inline-gap">Интервал, мс
+            <input type="number" id="interval" value="2000" min="200" step="100" />
+          </label>
+          <button id="toggle-poll" class="ghost">Старт/стоп опрос</button>
+        </div>
+        <p class="muted small">UI только отображает данные, отправка идёт из вашего C++ кода.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
